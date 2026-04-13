@@ -749,17 +749,29 @@ window.addEventListener('scroll',()=>{
 });
 
 // form
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyytUweN-P6SWA9N_ydK2rjupgcZS51YH0ks3Fm1vRZzwLho1H9_p2GII1M9Gh4JExx/exec';
+
 function submitForm(){
   const name=document.getElementById('f-name').value.trim();
   const phone=document.getElementById('f-phone').value.trim();
   const email=document.getElementById('f-email').value.trim();
   const country=document.getElementById('f-country').value;
+  const experience=document.getElementById('f-exp').value;
   if(!name||!phone||!email||!country){
     alert('يرجى ملء جميع الحقول المطلوبة');
     return;
   }
-  document.getElementById('regForm').style.display='none';
-  document.getElementById('successMsg').style.display='block';
+  const btn=document.querySelector('.btn-submit');
+  btn.textContent='جاري الإرسال...';
+  btn.disabled=true;
+  // GET method - no CORS issues
+  const params=new URLSearchParams({name,phone,email,country,experience});
+  const img=new Image();
+  img.onload=img.onerror=function(){
+    document.getElementById('regForm').style.display='none';
+    document.getElementById('successMsg').style.display='block';
+  };
+  img.src=SCRIPT_URL+'?'+params.toString();
 }
 </script>
 </body>
